@@ -14,6 +14,10 @@ load_dotenv()
 API_KEY = os.getenv('KRAKEN_API_KEY')
 API_SECRET = os.getenv('KRAKEN_API_SECRET')
 
+# Demo mode is the default: live orders require an explicit opt-in
+# (TRADING_DEMO_MODE=0) in addition to valid credentials.
+DEMO_MODE = os.getenv('TRADING_DEMO_MODE', '1').strip().lower() not in ('0', 'false', 'no')
+
 class TradingService:
     """Minimal async client for Kraken REST API with demo mode."""
 
@@ -22,7 +26,7 @@ class TradingService:
         self.session: aiohttp.ClientSession | None = None
         self.api_key = API_KEY
         self.api_secret = API_SECRET
-        self.demo_mode = not (self.api_key and self.api_secret)
+        self.demo_mode = DEMO_MODE or not (self.api_key and self.api_secret)
         self.nonce = int(time.time() * 1000)
 
     async def _get_session(self) -> aiohttp.ClientSession:
