@@ -1,31 +1,157 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Trading Bot Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trading Bot — Dashboard</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        section { margin-bottom: 20px; }
-        pre { background: #f0f0f0; padding: 1em; }
+        :root {
+            --bg: #0d1117;
+            --panel: #161b22;
+            --border: #2d333b;
+            --text: #e6edf3;
+            --text-dim: #8b949e;
+            --accent: #58a6ff;
+            --ok: #3fb950;
+            --warn: #d29922;
+            --danger: #f85149;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            background: var(--panel);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+        }
+
+        header h1 span { color: var(--accent); }
+
+        .banner {
+            margin: 16px 24px 0;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+        }
+
+        .banner.demo { border-color: var(--warn); color: var(--warn); }
+        .banner.live { border-color: var(--danger); color: var(--danger); }
+        .banner[hidden] { display: none; }
+
+        main {
+            padding: 16px 24px 32px;
+        }
+
+        .panels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        section {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            min-width: 0;
+        }
+
+        section h2 {
+            margin: 0 0 10px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+        }
+
+        pre {
+            margin: 0;
+            padding: 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+            font-size: 0.8rem;
+            color: var(--text);
+            white-space: pre-wrap;
+            word-break: break-word;
+            min-height: 120px;
+        }
+
+        .error {
+            margin-top: 16px;
+            padding: 10px 16px;
+            border: 1px solid var(--danger);
+            border-radius: 6px;
+            color: var(--danger);
+            font-size: 0.9rem;
+        }
+
+        .error[hidden] { display: none; }
+
+        footer {
+            padding: 12px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
     </style>
 </head>
 <body>
-    <h1>Trading Bot Dashboard</h1>
+    <header>
+        <h1>Trading Bot <span>/ dashboard</span></h1>
+        <div id="status-banner" class="banner demo" hidden>Chargement de l'état…</div>
+    </header>
 
-    <section>
-        <h2>Balance</h2>
-        <pre id="balance">Loading...</pre>
-    </section>
+    <main>
+        <div class="panels">
+            <section aria-labelledby="balance-title">
+                <h2 id="balance-title">Solde</h2>
+                <pre id="balance">Chargement…</pre>
+            </section>
 
-    <section>
-        <h2>Open Orders</h2>
-        <pre id="orders">Loading...</pre>
-    </section>
+            <section aria-labelledby="orders-title">
+                <h2 id="orders-title">Ordres ouverts</h2>
+                <pre id="orders">Chargement…</pre>
+            </section>
 
-    <section>
-        <h2>Trade History</h2>
-        <pre id="history">Loading...</pre>
-    </section>
+            <section aria-labelledby="history-title">
+                <h2 id="history-title">Historique des trades</h2>
+                <pre id="history">Chargement…</pre>
+            </section>
+        </div>
+
+        <div id="error" class="error" hidden role="alert"></div>
+    </main>
+
+    <footer>
+        Mode démo par défaut : aucun ordre réel n'est passé sans configuration explicite.
+        Le placement d'ordres via <code>POST /api/order</code> exige l'en-tête <code>X-API-Key</code>.
+    </footer>
 
     <script src="/static/app.js"></script>
 </body>
