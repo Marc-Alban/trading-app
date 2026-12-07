@@ -1,8 +1,10 @@
-version: '3.8'
 services:
-  web:
-    image: nginx:alpine
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
     ports:
-      - "8080:80"
-    volumes:
-      - .:/usr/share/nginx/html
+      - "8000:8000"
+    env_file:
+      - .env
+    restart: unless-stopped
