@@ -26,6 +26,14 @@ class OrderRequest(BaseModel):
     volume: float
     price: Optional[float] = None
 
+@router.get('/status')
+async def status():
+    """Runtime status: trading mode and whether order placement is enabled."""
+    return {
+        'mode': 'demo' if service.demo_mode else 'live',
+        'order_endpoint_enabled': bool(API_TOKEN),
+    }
+
 @router.get('/balance')
 async def balance():
     try:
